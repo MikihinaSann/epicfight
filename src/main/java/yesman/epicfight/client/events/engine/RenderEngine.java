@@ -569,7 +569,12 @@ public class RenderEngine implements IEventBasedEngine {
             this.overlayManager.renderTick(window.getGuiScaledWidth(), window.getGuiScaledHeight());
 
             // Battle mode HUD — registered via RegisterGuiLayersEvent.registerAboveAll in NeoForge
-            // On Fabric, HudRenderCallback fires at the equivalent point
+            // On Fabric, HudRenderCallback fires at the equivalent point, but also while the GUI is hidden (F1);
+            // NeoForge skips mod layers then, so skip them here too
+            if (Minecraft.getInstance().options.hideGui) {
+                return;
+            }
+
             this.battleModeHUD.renderStaminaBar(guiGraphics, deltaTracker);
             this.battleModeHUD.renderNormalSkills(guiGraphics, deltaTracker);
             this.battleModeHUD.renderWeaponInnateSkill(guiGraphics, deltaTracker);
