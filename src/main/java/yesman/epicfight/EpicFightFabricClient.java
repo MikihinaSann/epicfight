@@ -173,6 +173,9 @@ public class EpicFightFabricClient implements ClientModInitializer {
                     ComputeShaderProvider.checkIfSupports();
                     if (yesman.epicfight.config.ClientConfig.combatCategorizedItems.isEmpty() && yesman.epicfight.config.ClientConfig.miningCategorizedItems.isEmpty()) {
                         yesman.epicfight.client.gui.screen.config.ItemsPreferenceScreen.resetItems();
+                    } else {
+                        // Saved lists predate newly installed mods: sort items missing from both lists.
+                        yesman.epicfight.client.gui.screen.config.ItemsPreferenceScreen.categorizeUnassignedItems();
                     }
                     if (ComputeShaderProvider.supportComputeShader() && ComputeShaderProvider.meshComputeVanilla == null) {
                         yesman.epicfight.platform.neoforged.client.event.RegisterShadersEvent evt =

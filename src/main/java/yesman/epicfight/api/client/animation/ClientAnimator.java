@@ -326,6 +326,8 @@ public class ClientAnimator extends Animator {
 				this.livingAnimations.size(), this.compositeLivingAnimations.size(),
 				sample.getJointTransformData().size()
 			);
+			// Non-stiff combo attacks play on the HIGHEST composite layer, which the line above never shows.
+			EpicFight.LOGGER.info("[ANIMDBG]   hardPaused={} layers={}", this.hardPaused, this.getAllLayers());
 		}
 	}
 	
