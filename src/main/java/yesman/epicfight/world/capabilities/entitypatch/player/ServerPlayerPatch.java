@@ -140,6 +140,15 @@ public class ServerPlayerPatch extends PlayerPatch<ServerPlayer> {
 			CapabilityItem toCap = this.getHoldingItemCapability(InteractionHand.MAIN_HAND);
 			ItemStack previous = this.prevHeldItem;
 			this.prevHeldItem = currentMain.copy();
+			// onEquipItem doesn't fire on hotbar switches either, so the capability's
+			// datapack attributes (speed_bonus, damage_bonus, impact, ...) must be swapped here.
+			// Both calls are idempotent per modifier id, so overlapping with the mixin path is safe.
+			if (!fromCap.isEmpty()) {
+				this.original.getAttributes().removeAttributeModifiers(fromCap.getAttributeModifiers(this));
+			}
+			if (!toCap.isEmpty()) {
+				this.original.getAttributes().addTransientAttributeModifiers(toCap.getAttributeModifiers(this));
+			}
 			this.updateHeldItem(fromCap, toCap, previous, currentMain, InteractionHand.MAIN_HAND);
 		}
 
