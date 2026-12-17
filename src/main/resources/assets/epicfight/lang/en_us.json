@@ -137,6 +137,7 @@
   "gamerule.canSwitchPlayerMode": "Enable switching between Vanilla/EpicFight mode",
   "gamerule.noMobsInBossfight": "Disable mob spawn during Bossfight",
   "gamerule.stiffComboAttacks": "Disable player movement while attacking",
+  "gamerule.animationCancel": "Allow skills such as dodges to cancel the player's own action animations",
   "gamerule.initialMode": "Default player mode for newcomers",
   "gamerule.initialMode.description": "0: Mining\n1: Combat",
   "gamerule.epicDrop": "Enable the fancy drop effect of the boss loots",

@@ -22,7 +22,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.ApiStatus;
+import yesman.epicfight.api.animation.types.ActionAnimation;
 import yesman.epicfight.api.animation.types.EntityState;
+import yesman.epicfight.api.animation.types.LongHitAnimation;
+import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.api.event.EntityEventListener;
 import yesman.epicfight.api.event.EpicFightEventHooks;
 import yesman.epicfight.api.event.IdentifierProvider;
@@ -46,6 +49,7 @@ import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 import yesman.epicfight.world.capabilities.item.CapabilityItem;
 import yesman.epicfight.world.capabilities.item.WeaponCategory;
+import yesman.epicfight.world.gamerule.EpicFightGameRules;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -145,7 +149,25 @@ public abstract class Skill implements IdentifierProvider {
     ///
     /// Epic Fight states based on animations also validated here. See with [EntityState]
 	public boolean isExecutableState(PlayerPatch<?> executor) {
-		return !executor.getOriginal().isSpectator() && !executor.isInAir() && executor.getEntityState().canUseSkill();
+		return !executor.getOriginal().isSpectator() && !executor.isInAir() && canUseSkillInState(executor);
+	}
+
+	/// [EntityState#canUseSkill], relaxed by the `animationCancel` gamerule: while the main layer plays
+	/// one of the player's own action animations (attack, skill, dodge), a skill may cancel it.
+	/// Hit stun, knockdown and every non-action animation (ladder climbing, emotes, ...) keep the lock.
+	public static boolean canUseSkillInState(PlayerPatch<?> executor) {
+		EntityState state = executor.getEntityState();
+
+		if (state.canUseSkill()) {
+			return true;
+		}
+
+		if (state.hurt() || state.knockDown() || !EpicFightGameRules.ANIMATION_CANCEL.getRuleValue(executor.getOriginal().level())) {
+			return false;
+		}
+
+		StaticAnimation current = executor.getAnimator().getPlayerFor(null).getRealAnimation().get();
+		return current instanceof ActionAnimation && !(current instanceof LongHitAnimation);
 	}
 
 	/**

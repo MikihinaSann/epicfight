@@ -67,6 +67,16 @@ public class EpicFightGameRules {
 			, true
 	);
 	
+	/// Lets players interrupt their own action animations (attacks, skills, dodges) by casting a skill
+	/// such as a dodge. Hit stun and knockdown animations stay uninterruptible.
+	public static final ConfigurableGameRule<Boolean, ModConfigSpec.BooleanValue, GameRules.BooleanValue> ANIMATION_CANCEL = create(
+			  "animationCancel"
+			, GameRules.Category.PLAYER
+			, configBuilder -> configBuilder.define("default_gamerule.animationCancel", true)
+			, RuleType.BOOLEAN
+			, true
+	);
+	
 	public static final ConfigurableGameRule<Boolean, ModConfigSpec.BooleanValue, GameRules.BooleanValue> NO_MOBS_IN_BOSSFIGHT = create(
 			  "noMobsInBossfight"
 			, GameRules.Category.SPAWNING
@@ -134,6 +144,7 @@ public class EpicFightGameRules {
 			.put("disableEntityUI", DISABLE_ENTITY_UI)
 			.put("canSwitchPlayerMode", CAN_SWITCH_PLAYER_MODE)
 			.put("stiffComboAttacks", STIFF_COMBO_ATTACKS)
+			.put("animationCancel", ANIMATION_CANCEL)
 			.put("noMobsInBossfight", NO_MOBS_IN_BOSSFIGHT)
 			.put("initialMode", INITIAL_PLAYER_MODE)
 			.put("weightPenalty", WEIGHT_PENALTY)
