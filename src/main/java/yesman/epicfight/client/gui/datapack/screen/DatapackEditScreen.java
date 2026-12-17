@@ -566,7 +566,9 @@ public class DatapackEditScreen extends Screen implements ExtraEntryProvider {
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
 		this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 		guiGraphics.blit(Screen.FOOTER_SEPARATOR, 0, Mth.roundToward(this.height - 36 - 2, 2), 0.0F, 0.0F, this.width, 2, 32, 2);
-		super.render(guiGraphics, mouseX, mouseY, partialTick);
+		for (net.minecraft.client.gui.components.Renderable renderable : this.renderables) {
+			renderable.render(guiGraphics, mouseX, mouseY, partialTick);
+		}
 	}
 	
 	private <T> MessageScreen<T> createExportScreen() {
