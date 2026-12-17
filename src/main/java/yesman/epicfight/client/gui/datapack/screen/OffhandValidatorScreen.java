@@ -30,7 +30,7 @@ import yesman.epicfight.data.conditions.Condition.ParameterEditor;
 import yesman.epicfight.registry.EpicFightRegistries;
 import yesman.epicfight.registry.entries.EpicFightConditions;
 
-public class OffhandValidatorScreen extends DatapackEditorScreen {
+public class OffhandValidatorScreen extends Screen {
 	private final Screen parentScreen;
 	private final List<CompoundTag> conditionList = Lists.newLinkedList();
 	private final CompoundTag rootTag;
@@ -209,7 +209,6 @@ public class OffhandValidatorScreen extends DatapackEditorScreen {
 	
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-		this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 		int yBegin = 32;
 		int yEnd = this.height - 45;
 		
@@ -227,9 +226,7 @@ public class OffhandValidatorScreen extends DatapackEditorScreen {
         guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yBegin, this.width, yBegin + 4, -16777216, 0, 0);
 		guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yEnd, this.width, yEnd + 1, 0, -16777216, 0);
 		
-		for (net.minecraft.client.gui.components.Renderable renderable : this.renderables) {
-			renderable.render(guiGraphics, mouseX, mouseY, partialTick);
-		}
+		super.render(guiGraphics, mouseX, mouseY, partialTick);
 	}
 	
 	private void validateTagSave(CompoundTag tag) throws IllegalStateException {

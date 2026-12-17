@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import yesman.epicfight.client.gui.datapack.widgets.DataBindingComponent;
 
-public class MessageScreen<T> extends DatapackEditorScreen {
+public class MessageScreen<T> extends Screen {
 	protected final Button.OnPress onOkPress;
 	protected final Button.OnPress onCancelPress;
 	protected final Screen parentScreen;

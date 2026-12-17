@@ -29,7 +29,7 @@ import net.minecraft.util.StringUtil;
 import yesman.epicfight.api.utils.ParseUtil;
 import yesman.epicfight.main.EpicFightMod;
 
-public class SelectFromRegistryScreen<T> extends DatapackEditorScreen {
+public class SelectFromRegistryScreen<T> extends Screen {
 	private final RegistryList registryList;
 	private final Screen parentScreen;
 	private final Consumer<T> onPressRow;

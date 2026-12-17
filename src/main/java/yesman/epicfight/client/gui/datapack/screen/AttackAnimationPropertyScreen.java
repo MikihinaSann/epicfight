@@ -32,7 +32,7 @@ import yesman.epicfight.client.gui.datapack.widgets.ResizableComponent.VerticalS
 import yesman.epicfight.client.gui.datapack.widgets.ResizableEditBox;
 import yesman.epicfight.client.gui.datapack.widgets.Static;
 
-public class AttackAnimationPropertyScreen extends DatapackEditorScreen {
+public class AttackAnimationPropertyScreen extends Screen {
 	private final Screen parentScreen;
 	private final EditorAnimation animation;
 	private final Grid trailGrid;
@@ -326,9 +326,7 @@ public class AttackAnimationPropertyScreen extends DatapackEditorScreen {
         guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yBegin, this.width, yBegin + 4, -16777216, 0, 0);
 		guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yEnd, this.width, yEnd + 1, 0, -16777216, 0);
 		
-		for (net.minecraft.client.gui.components.Renderable renderable : this.renderables) {
-			renderable.render(guiGraphics, mouseX, mouseY, partialTicks);
-		}
+		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 	}
 	
 	public enum LayerOptions {

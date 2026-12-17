@@ -29,7 +29,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-public class WeaponAttributeScreen extends DatapackEditorScreen {
+public class WeaponAttributeScreen extends Screen {
 	private final Map<String, ParameterEditor> weaponAttributeEditors = Maps.newLinkedHashMap();
 	private final Map<String, ParameterEditor> armorAttributeEditors = Maps.newLinkedHashMap();
 	
@@ -295,7 +295,6 @@ public class WeaponAttributeScreen extends DatapackEditorScreen {
 	
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-		this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 		int yBegin = 32;
 		int yEnd = this.height - 45;
 		
@@ -313,8 +312,6 @@ public class WeaponAttributeScreen extends DatapackEditorScreen {
         guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yBegin, this.width, yBegin + 4, -16777216, 0, 0);
 		guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yEnd, this.width, yEnd + 1, 0, -16777216, 0);
 		
-		for (net.minecraft.client.gui.components.Renderable renderable : this.renderables) {
-			renderable.render(guiGraphics, mouseX, mouseY, partialTick);
-		}
+		super.render(guiGraphics, mouseX, mouseY, partialTick);
 	}
 }

@@ -39,7 +39,7 @@ import yesman.epicfight.world.capabilities.item.CapabilityItem;
 import yesman.epicfight.world.capabilities.item.Style;
 import yesman.epicfight.world.capabilities.item.WeaponCategory;
 
-public class HumanoidWeaponMotionScreen extends DatapackEditorScreen {
+public class HumanoidWeaponMotionScreen extends Screen {
 	private Grid motionSetGrid;
 	private InputComponentList<CompoundTag> inputComponentsList;
 	private final List<CompoundTag> motionSetList = Lists.newLinkedList();
@@ -281,7 +281,6 @@ public class HumanoidWeaponMotionScreen extends DatapackEditorScreen {
 	
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-		this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 		int yBegin = 32;
 		int yEnd = this.height - 45;
 		
@@ -299,9 +298,7 @@ public class HumanoidWeaponMotionScreen extends DatapackEditorScreen {
         guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yBegin, this.width, yBegin + 4, -16777216, 0, 0);
 		guiGraphics.fillGradient(RenderType.guiOverlay(), 0, yEnd, this.width, yEnd + 1, 0, -16777216, 0);
 		
-		for (net.minecraft.client.gui.components.Renderable renderable : this.renderables) {
-			renderable.render(guiGraphics, mouseX, mouseY, partialTick);
-		}
+		super.render(guiGraphics, mouseX, mouseY, partialTick);
 	}
 	
 	private void validateTagSave(CompoundTag tag) throws IllegalStateException {

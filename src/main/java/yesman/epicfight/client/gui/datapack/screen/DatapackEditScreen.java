@@ -105,7 +105,7 @@ import java.util.function.Predicate;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-public class DatapackEditScreen extends DatapackEditorScreen implements ExtraEntryProvider {
+public class DatapackEditScreen extends Screen implements ExtraEntryProvider {
 	private static DatapackEditScreen workingPackScreen;
 	
 	public static DatapackEditScreen getCurrentScreen() {
@@ -566,9 +566,7 @@ public class DatapackEditScreen extends DatapackEditorScreen implements ExtraEnt
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
 		this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 		guiGraphics.blit(Screen.FOOTER_SEPARATOR, 0, Mth.roundToward(this.height - 36 - 2, 2), 0.0F, 0.0F, this.width, 2, 32, 2);
-		for (net.minecraft.client.gui.components.Renderable renderable : this.renderables) {
-			renderable.render(guiGraphics, mouseX, mouseY, partialTick);
-		}
+		super.render(guiGraphics, mouseX, mouseY, partialTick);
 	}
 	
 	private <T> MessageScreen<T> createExportScreen() {

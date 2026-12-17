@@ -14,6 +14,7 @@ import java.util.stream.Stream;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -30,7 +31,7 @@ import yesman.epicfight.client.gui.datapack.widgets.ResizableComponent.VerticalS
 import yesman.epicfight.client.gui.datapack.widgets.ResizableEditBox;
 import yesman.epicfight.client.gui.datapack.widgets.Static;
 
-public class ImportModelScreen extends DatapackEditorScreen {
+public class ImportModelScreen extends Screen {
 	private final SelectModelScreen parentScreen;
 	private final Grid meshGrid;
 	private final Grid armatureGrid;
@@ -203,6 +204,8 @@ public class ImportModelScreen extends DatapackEditorScreen {
 	
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		this.renderBackground(guiGraphics, mouseX, mouseY, partialTicks);
+		
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 	}
 }

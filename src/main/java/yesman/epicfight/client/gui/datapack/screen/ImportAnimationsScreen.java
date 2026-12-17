@@ -9,6 +9,7 @@ import io.netty.util.internal.StringUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
@@ -45,7 +46,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 
-public class ImportAnimationsScreen extends DatapackEditorScreen {
+public class ImportAnimationsScreen extends Screen {
 	private final SelectAnimationScreen parentScreen;
 	private final Grid animationGrid;
 	private final ModelPreviewer modelPreviewer;
@@ -875,6 +876,7 @@ public class ImportAnimationsScreen extends DatapackEditorScreen {
 	
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		this.renderBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 	}
 	
