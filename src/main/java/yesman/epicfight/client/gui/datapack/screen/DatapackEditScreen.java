@@ -105,7 +105,7 @@ import java.util.function.Predicate;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-public class DatapackEditScreen extends Screen implements ExtraEntryProvider {
+public class DatapackEditScreen extends DatapackEditorScreen implements ExtraEntryProvider {
 	private static DatapackEditScreen workingPackScreen;
 	
 	public static DatapackEditScreen getCurrentScreen() {

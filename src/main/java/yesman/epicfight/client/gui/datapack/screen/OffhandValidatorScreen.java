@@ -30,7 +30,7 @@ import yesman.epicfight.data.conditions.Condition.ParameterEditor;
 import yesman.epicfight.registry.EpicFightRegistries;
 import yesman.epicfight.registry.entries.EpicFightConditions;
 
-public class OffhandValidatorScreen extends Screen {
+public class OffhandValidatorScreen extends DatapackEditorScreen {
 	private final Screen parentScreen;
 	private final List<CompoundTag> conditionList = Lists.newLinkedList();
 	private final CompoundTag rootTag;

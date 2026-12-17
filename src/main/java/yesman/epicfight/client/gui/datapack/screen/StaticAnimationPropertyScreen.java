@@ -32,7 +32,7 @@ import yesman.epicfight.client.gui.datapack.widgets.PopupBox;
 import yesman.epicfight.client.gui.datapack.widgets.ResizableComponent.HorizontalSizing;
 import yesman.epicfight.client.gui.datapack.widgets.Static;
 
-public class StaticAnimationPropertyScreen extends Screen {
+public class StaticAnimationPropertyScreen extends DatapackEditorScreen {
 	private final InputComponentList<JsonObject> inputComponentsList;
 	private final ComboBox<LayerOptions> layerTypeCombo;
 	private final Consumer<LayerOptions> layerTypeResponder;

@@ -38,7 +38,7 @@ import yesman.epicfight.gameasset.ColliderPreset;
 import yesman.epicfight.world.capabilities.item.CapabilityItem.Styles;
 import yesman.epicfight.world.capabilities.item.Style;
 
-public class WeaponComboScreen extends Screen {
+public class WeaponComboScreen extends DatapackEditorScreen {
 	private final Screen parentScreen;
 	private Grid stylesGrid;
 	private Grid comboGrid;

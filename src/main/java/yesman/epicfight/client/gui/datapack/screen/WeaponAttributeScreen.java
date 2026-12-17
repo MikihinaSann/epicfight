@@ -29,7 +29,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-public class WeaponAttributeScreen extends Screen {
+public class WeaponAttributeScreen extends DatapackEditorScreen {
 	private final Map<String, ParameterEditor> weaponAttributeEditors = Maps.newLinkedHashMap();
 	private final Map<String, ParameterEditor> armorAttributeEditors = Maps.newLinkedHashMap();
 	

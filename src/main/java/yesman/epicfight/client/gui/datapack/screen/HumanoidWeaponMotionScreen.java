@@ -39,7 +39,7 @@ import yesman.epicfight.world.capabilities.item.CapabilityItem;
 import yesman.epicfight.world.capabilities.item.Style;
 import yesman.epicfight.world.capabilities.item.WeaponCategory;
 
-public class HumanoidWeaponMotionScreen extends Screen {
+public class HumanoidWeaponMotionScreen extends DatapackEditorScreen {
 	private Grid motionSetGrid;
 	private InputComponentList<CompoundTag> inputComponentsList;
 	private final List<CompoundTag> motionSetList = Lists.newLinkedList();

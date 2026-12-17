@@ -35,7 +35,7 @@ import yesman.epicfight.world.capabilities.item.CapabilityItem.WeaponCategories;
 import yesman.epicfight.world.capabilities.item.Style;
 import yesman.epicfight.world.capabilities.item.WeaponCategory;
 
-public class HumanoidCombatBehaviorScreen extends Screen {
+public class HumanoidCombatBehaviorScreen extends DatapackEditorScreen {
 	private final Screen parentScreen;
 	private final InputComponentList<CompoundTag> inputComponentsList;
 	private final CompoundTag rootTag;

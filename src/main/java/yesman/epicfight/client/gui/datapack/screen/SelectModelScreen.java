@@ -21,7 +21,7 @@ import yesman.epicfight.api.client.model.Meshes;
 import yesman.epicfight.api.client.model.SkinnedMesh;
 import yesman.epicfight.client.gui.datapack.widgets.ModelPreviewer;
 
-public class SelectModelScreen extends Screen {
+public class SelectModelScreen extends DatapackEditorScreen {
 	private final Screen parentScreen;
 	private final ModelList modelList;
 	private final ModelPreviewer modelPreviewer;

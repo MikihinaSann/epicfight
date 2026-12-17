@@ -39,7 +39,7 @@ import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.world.capabilities.item.CapabilityItem.Styles;
 import yesman.epicfight.world.capabilities.item.Style;
 
-public class LivingAnimationsScreen extends Screen {
+public class LivingAnimationsScreen extends DatapackEditorScreen {
 	private final Screen parentScreen;
 	private final Grid stylesGrid;
 	private Grid animationsGrid;

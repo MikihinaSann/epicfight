@@ -41,7 +41,7 @@ import yesman.epicfight.world.capabilities.item.CapabilityItem;
 import yesman.epicfight.world.capabilities.item.CapabilityItem.Styles;
 import yesman.epicfight.world.capabilities.item.Style;
 
-public class StylesScreen extends Screen {
+public class StylesScreen extends DatapackEditorScreen {
 	private final Screen parentScreen;
 	private final Grid stylesGrid;
 	private Grid conditionGrid;

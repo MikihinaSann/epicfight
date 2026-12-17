@@ -32,7 +32,7 @@ import yesman.epicfight.client.gui.datapack.widgets.ResizableComponent.VerticalS
 import yesman.epicfight.client.gui.datapack.widgets.ResizableEditBox;
 import yesman.epicfight.client.gui.datapack.widgets.Static;
 
-public class AttackAnimationPropertyScreen extends Screen {
+public class AttackAnimationPropertyScreen extends DatapackEditorScreen {
 	private final Screen parentScreen;
 	private final EditorAnimation animation;
 	private final Grid trailGrid;
